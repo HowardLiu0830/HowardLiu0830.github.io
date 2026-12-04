@@ -105,6 +105,10 @@ a:focus, a:hover { color: var(--link-hover); }
   transition: all .15s ease;
 }
 .links a:hover { color: var(--link); border-color: #cfd9e6; background: #f7fafd; }
+.links a.cv-link { color: #1772d0; background: #e6f1fc; border-color: #b8d6f3; }
+.links a.cv-link:hover { background: #d6e9fb; border-color: #8fc0ee; }
+.nav__links a.cv-link { color: #3d97e6; }
+.nav__links a.cv-link:hover { color: var(--link-hover); }
 
 /* ---------- Research cards ---------- */
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
