@@ -1,6 +1,7 @@
 /* Plays the animated diagrams ("pieces") on the page.
    A piece is an SVG whose elements carry data-in / data-out times in seconds.
-   The picture is a pure function of the current time, so it can be scrubbed. */
+   The picture is a pure function of the current time, so it can be scrubbed.
+   Playback loops while the piece is on screen. */
 (function () {
   'use strict';
 
@@ -32,7 +33,6 @@
     });
 
     var t = 0, playing = false, last = 0, frame = 0;
-    var started = false;      // has it ever played
     var heldByUser = false;   // paused by the viewer, so scrolling must not resume it
 
     function render() {
@@ -42,6 +42,8 @@
         it.el.style.opacity = (a * b).toFixed(3);
         if (it.rise) it.el.style.transform = 'translateY(' + ((1 - a) * RISE).toFixed(1) + 'px)';
       });
+      // fade the last picture out before the loop restarts; a paused picture stays whole
+      svg.style.opacity = playing ? (1 - ease((t - duration + FADE_OUT) / FADE_OUT)).toFixed(3) : 1;
       fill.style.width = (t / duration * 100).toFixed(2) + '%';
       track.setAttribute('aria-valuenow', t.toFixed(1));
     }
@@ -52,7 +54,6 @@
       button.setAttribute('aria-label', on ? 'Pause' : 'Play');
       cancelAnimationFrame(frame);
       if (on) {
-        started = true;
         last = 0;
         frame = requestAnimationFrame(tick);
       }
@@ -62,12 +63,7 @@
       if (!playing) return;
       if (last) t += Math.min((now - last) / 1000, 0.1);
       last = now;
-      if (t >= duration) {
-        t = duration;
-        render();
-        setPlaying(false);
-        return;
-      }
+      if (t >= duration) t = 0;   // loop
       render();
       frame = requestAnimationFrame(tick);
     }
@@ -76,6 +72,7 @@
       if (playing) {
         heldByUser = true;
         setPlaying(false);
+        render();
       } else {
         heldByUser = false;
         if (t >= duration) t = 0;
@@ -134,7 +131,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         var visible = entries[0].isIntersecting;
-        if (visible && !playing && !heldByUser && t < duration) setPlaying(true);
+        if (visible && !playing && !heldByUser) setPlaying(true);
         if (!visible && playing) setPlaying(false);
       }, { threshold: 0.5 }).observe(root);
     } else {
