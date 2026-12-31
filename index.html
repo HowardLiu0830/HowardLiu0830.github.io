@@ -55,6 +55,98 @@
   <!-- Research -->
   <div class="section" id="research">
     <div class="heading">Research Interests</div>
+    <!-- Research direction diagram -->
+    <div class="direction">
+      <p class="direction__lead">
+        <strong>Current direction.</strong>
+        Combining formal checks and learned judges into a reward that agents on open-ended tasks can reliably improve against.
+      </p>
+
+      <div class="piece" data-piece data-duration="17">
+        <svg viewBox="0 0 1920 860" role="img" aria-label="In 1939 Alan Turing described mathematical reasoning as a combination of intuition and ingenuity. A related split applies to judging AI agents: a learned judge covers what rules cannot express but gives no guarantee, and a formal check in Lean 4 gives a guarantee but only for what is written as rules. Together they form a reliable reward, which the agent improves against. Three open questions: which part goes where, whether the specification is faithful, and how both train an agent.">
+          <defs>
+            <marker id="pc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker>
+            <marker id="pc-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+          </defs>
+
+          <!-- scene 1: Turing's two faculties (paraphrased from "Systems of Logic Based on Ordinals", 1939) -->
+          <text class="pc-title" x="150" y="140" data-in="0" data-out="4.1">Alan Turing, 1939</text>
+          <text class="pc-say" x="150" y="206" data-in="0.4" data-out="4.1">Mathematical reasoning combines two faculties.</text>
+          <g data-in="1.1" data-out="8.1">
+            <rect class="pc-box" x="150" y="290" width="780" height="140" rx="12"/>
+            <text class="pc-head" x="190" y="352">Intuition</text>
+            <text class="pc-sub" x="190" y="396">judging what is true without spelling out why</text>
+          </g>
+          <g data-in="2" data-out="8.1">
+            <rect class="pc-box" x="990" y="290" width="780" height="140" rx="12"/>
+            <text class="pc-head" x="1030" y="352">Ingenuity</text>
+            <text class="pc-sub" x="1030" y="396">arranging the steps so that they can be checked</text>
+          </g>
+
+          <!-- scene 2: the counterpart in AI agents -->
+          <text class="pc-title" x="150" y="140" data-in="4.4" data-out="8.1">Today: judging the work of AI agents</text>
+          <text class="pc-say" x="150" y="206" data-in="4.7" data-out="8.1">A related split, and neither half is enough alone.</text>
+          <g data-in="5.1" data-out="8.1">
+            <path class="pc-line" d="M540 430V530" marker-end="url(#pc-arr)"/>
+            <rect class="pc-box pc-box--learned" x="150" y="540" width="780" height="180" rx="12"/>
+            <text class="pc-head" x="190" y="602">Learned judge</text>
+            <text class="pc-sub" x="190" y="648">covers what rules cannot express</text>
+            <text class="pc-sub" x="190" y="688">but gives no guarantee</text>
+          </g>
+          <g data-in="6" data-out="8.1">
+            <path class="pc-line" d="M1380 430V530" marker-end="url(#pc-arr)"/>
+            <rect class="pc-box pc-box--formal" x="990" y="540" width="780" height="180" rx="12"/>
+            <text class="pc-head" x="1030" y="602">Formal check<tspan class="pc-tag" dx="16">Lean 4</tspan></text>
+            <text class="pc-sub" x="1030" y="648">gives a guarantee</text>
+            <text class="pc-sub" x="1030" y="688">but only for what is written as rules</text>
+          </g>
+
+          <!-- scene 3: combining them, with the three research questions -->
+          <text class="pc-title" x="150" y="140" data-in="8.4">My goal: a reliable reward for open-ended tasks</text>
+          <g data-in="8.6">
+            <rect class="pc-box" x="215" y="410" width="300" height="120" rx="12"/>
+            <text class="pc-head" x="365" y="466" text-anchor="middle">Agent</text>
+            <text class="pc-sub" x="365" y="504" text-anchor="middle">open-ended task</text>
+          </g>
+          <g data-in="9.1">
+            <path class="pc-line" d="M515 470H595V340H665" marker-end="url(#pc-arr)"/>
+            <rect class="pc-box pc-box--formal" x="675" y="280" width="540" height="120" rx="12"/>
+            <text class="pc-head" x="709" y="336">Formal check<tspan class="pc-tag" dx="16">Lean 4</tspan></text>
+            <text class="pc-sub" x="709" y="374">guarantee, partial coverage</text>
+          </g>
+          <g data-in="9.5">
+            <path class="pc-line" d="M595 470V600H665" marker-end="url(#pc-arr)"/>
+            <rect class="pc-box pc-box--learned" x="675" y="540" width="540" height="120" rx="12"/>
+            <text class="pc-head" x="709" y="596">Learned judge</text>
+            <text class="pc-sub" x="709" y="634">covers the rest, no guarantee</text>
+          </g>
+          <g data-in="10">
+            <path class="pc-line" d="M1215 340H1290V470H1355" marker-end="url(#pc-arr)"/>
+            <path class="pc-line" d="M1215 600H1290V470"/>
+            <rect class="pc-box pc-box--goal" x="1365" y="410" width="340" height="120" rx="12"/>
+            <text class="pc-head pc-head--inv" x="1535" y="483" text-anchor="middle">Reliable reward</text>
+          </g>
+          <g data-in="10.5">
+            <path class="pc-line pc-line--loop" d="M1535 530V740H365V542" marker-end="url(#pc-arr-blue)"/>
+            <text class="pc-loop" x="950" y="794" text-anchor="middle">self-improvement</text>
+          </g>
+          <text class="pc-ask" x="365" y="384" text-anchor="middle" data-in="11.2">Which part goes where?</text>
+          <text class="pc-ask" x="945" y="254" text-anchor="middle" data-in="11.5">Is the specification faithful?</text>
+          <text class="pc-ask" x="1535" y="384" text-anchor="middle" data-in="11.9">How do both train an agent?</text>
+        </svg>
+
+        <div class="piece__bar" hidden>
+          <button type="button" class="piece__play" aria-label="Pause">
+            <svg class="piece__icon piece__icon--pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".6"/><rect x="7" y="1.5" width="2.5" height="9" rx=".6"/></svg>
+            <svg class="piece__icon piece__icon--play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.4v9.2a.5.5 0 0 0 .77.42l7-4.6a.5.5 0 0 0 0-.84l-7-4.6a.5.5 0 0 0-.77.42z"/></svg>
+          </button>
+          <div class="piece__track" role="slider" tabindex="0" aria-label="Animation timeline" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0">
+            <div class="piece__rail"><div class="piece__fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="cards">
       <div class="card">
         <div class="card__title">Formal Reasoning</div>
@@ -85,7 +177,6 @@
           <span class="edu__degree">Master of Computer Science</span><br>
           <span class="edu__meta">University of Illinois Urbana-Champaign</span>
         </span>
-        <span class="edu__gpa">GPA 3.9/4.0</span>
       </div>
       <div class="edu__row">
         <span class="edu__dot"></span>
@@ -93,7 +184,6 @@
           <span class="edu__degree">B.S. in Computer Science &amp; Statistics</span><br>
           <span class="edu__meta">University of Illinois Urbana-Champaign, Highest Distinction</span>
         </span>
-        <span class="edu__gpa">GPA 3.9/4.0</span>
       </div>
     </div>
   </div>
@@ -150,5 +240,6 @@
   </div>
 
 </div>
+<script src="piece.js"></script>
 </body>
 </html>

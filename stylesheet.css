@@ -137,6 +137,75 @@ a:focus, a:hover { color: var(--link-hover); }
   .card { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
 }
 
+/* ---------- Research direction: animated piece ---------- */
+.direction { margin-bottom: 28px; }
+.direction__lead { margin: 0 0 20px; max-width: 78ch; color: var(--ink-soft); font-size: 16px; }
+.direction__lead strong { color: var(--ink); }
+
+/* A stage drawn in a 1920x860 SVG, so it scales as one picture.
+   piece.js sets each element's opacity from the current time; without
+   script, elements that leave the stage stay hidden and the last scene shows. */
+.piece {
+  --pc-ink: #1f2937;
+  --pc-muted: #6b7280;
+  --pc-faint: #9aa3b2;
+  --pc-line: #dfe5ee;
+  --pc-accent: #2563eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f7f8fb;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 44px rgba(0,0,0,.08);
+}
+.piece > svg { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 860; cursor: pointer; }
+.piece > svg [data-out] { opacity: 0; }
+
+.piece text { font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+.pc-title { font-size: 48px; font-weight: 700; fill: var(--pc-ink); letter-spacing: -.01em; }
+.pc-head  { font-size: 36px; font-weight: 700; fill: var(--pc-ink); }
+.pc-head--inv { fill: #fff; }
+.pc-sub   { font-size: 28px; fill: var(--pc-muted); }
+.pc-tag   { font-size: 26px; font-weight: 700; fill: var(--pc-accent); }
+.pc-loop  { font-size: 30px; font-weight: 700; fill: var(--pc-accent); }
+.pc-say   { font-size: 34px; fill: var(--pc-muted); }
+.pc-ask   { font-size: 27px; font-weight: 700; fill: #b8620c; }
+
+/* solid border = guarantee, dashed border = no guarantee */
+.pc-box { fill: #fff; stroke: var(--pc-line); stroke-width: 2; }
+.pc-box--formal  { fill: #eef3fe; stroke: #a9c1f7; }
+.pc-box--learned { stroke: var(--pc-faint); stroke-dasharray: 9 7; }
+.pc-box--goal    { fill: var(--pc-ink); stroke: var(--pc-ink); }
+
+.pc-line { fill: none; stroke: var(--pc-faint); stroke-width: 3; stroke-linejoin: round; }
+.pc-line--loop { stroke: var(--pc-accent); }
+
+/* controls: a round play button and a scrub rail */
+.piece__bar { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 14px 4px; }
+.piece__bar[hidden] { display: none; }
+.piece__play {
+  flex: 0 0 auto;
+  width: 26px; height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pc-ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,.14);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.piece__play:hover { color: var(--pc-accent); }
+.piece__icon { width: 12px; height: 12px; fill: currentColor; }
+.piece__icon--play { display: none; }
+.piece.is-paused .piece__icon--play { display: block; }
+.piece.is-paused .piece__icon--pause { display: none; }
+.piece__track { flex: 1 1 auto; height: 18px; display: flex; align-items: center; cursor: pointer; touch-action: none; border-radius: 4px; }
+.piece__rail { position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(31,41,55,.12); transition: height .15s ease; }
+.piece__track:hover .piece__rail, .piece.is-dragging .piece__rail { height: 6px; }
+.piece__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: var(--pc-accent); }
+.piece__play:focus-visible, .piece__track:focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 2px; }
+
 /* ---------- Education ---------- */
 .edu { display: flex; flex-direction: column; gap: 12px; }
 .edu__row { display: flex; gap: 14px; align-items: baseline; }
@@ -150,7 +219,6 @@ a:focus, a:hover { color: var(--link-hover); }
 .edu__text { flex: 1 1 auto; }
 .edu__degree { font-weight: 700; }
 .edu__meta { color: var(--ink-mute); font-size: 16px; }
-.edu__gpa { flex: 0 0 auto; margin-left: auto; padding-left: 16px; color: var(--ink-mute); font-size: 16px; white-space: nowrap; }
 
 /* ---------- Publications ---------- */
 .section-note { margin: -6px 0 16px; color: var(--ink-mute); font-size: 15.5px; }
