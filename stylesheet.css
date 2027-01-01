@@ -181,6 +181,11 @@ a:focus, a:hover { color: var(--link-hover); }
 /* controls: a round play button and a scrub rail */
 .piece__bar { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 14px 4px; }
 .piece__bar[hidden] { display: none; }
+/* with a mouse, the controls show only on hover or keyboard focus; touch screens always show them */
+@media (hover: hover) {
+  .piece__bar { opacity: 0; transition: opacity .2s ease; }
+  .piece:hover .piece__bar, .piece.is-dragging .piece__bar, .piece__bar:has(:focus-visible) { opacity: 1; }
+}
 .piece__play {
   flex: 0 0 auto;
   width: 26px; height: 26px;
